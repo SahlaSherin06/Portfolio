@@ -33,7 +33,7 @@ export default function ContactPage() {
       <div className="max-w-4xl text-center">
 
         {/* TITLE */}
-        <h2 className="cta-reveal text-5xl md:text-6xl font-semibold leading-tight">
+        <h2 className="cta-reveal text-5xl md:text-6xl font-semibold leading-tight text-gray-500">
           Let’s build something <br /> meaningful together
         </h2>
 

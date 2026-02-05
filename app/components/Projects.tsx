@@ -51,7 +51,7 @@ export default function ProjectsPage() {
     >
       {/* TITLE */}
       <div className="mb-16 text-center reveal">
-        <h2 className="text-4xl md:text-5xl font-semibold">
+        <h2 className="text-4xl md:text-5xl font-semibold text-gray-600">
           Projects
         </h2>
         <p className="mt-3 text-gray-500">
@@ -92,7 +92,7 @@ function ProjectCard({
 }) {
   return (
     <div
-      className={`project-card group flex flex-col md:flex-row items-center gap-12 reveal ${
+      className={`project-card group flex flex-col md:flex-row items-center gap-12 reveal text-gray-400 ${
         align === "right" ? "md:flex-row-reverse" : ""
       } 
       transition-all duration-500 ease-out

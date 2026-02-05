@@ -35,7 +35,7 @@ export default function Highlights() {
     >
       {/* TITLE */}
       <div className="reveal mb-16 md:mb-20">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold  text-gray-600">
           Highlights
         </h2>
         <p className="mt-2 sm:mt-3 text-gray-500">
@@ -44,7 +44,7 @@ export default function Highlights() {
       </div>
 
       {/* SECTION 1 */}
-      <HighlightItem
+      <HighlightItem 
         image="/images/presentation.jpeg"
         extra="/images/extra1.jpeg"
         title="Technical Presentation"
@@ -70,7 +70,7 @@ export default function Highlights() {
         image="/images/topic.jpeg"
         extra="/images/extra3.jpeg"
         title="Self introduction"
-        desc="I introduced my self to my colleagues."
+        desc="A confident moment where I introduced myself on stage, sharing my journey, interests, and passion for learning while connecting with my colleagues."
         align="left"
       />
     </section>
@@ -94,7 +94,7 @@ function HighlightItem({
 }) {
   return (
     <div
-      className={`reveal mb-16 md:mb-24 relative flex flex-col md:flex-row ${
+      className={`reveal mb-16 md:mb-24 relative flex flex-col md:flex-row text-gray-400 ${
         align === "right" ? "md:flex-row-reverse" : ""
       } items-center gap-8 md:gap-12`}
     >

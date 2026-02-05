@@ -58,7 +58,7 @@ export default function AboutPage() {
 		  ref={aboutRef}
 		  className="max-w-4xl mx-auto text-center mb-24 md:mb-32"
 		>
-		  <h2 className="text-4xl md:text-5xl font-semibold mb-6">
+		  <h2 className="text-4xl md:text-5xl font-semibold mb-6 text-gray-600">
 			 About Me
 		  </h2>
 
@@ -71,13 +71,13 @@ export default function AboutPage() {
 
 		{/* SKILLS */}
 		<div ref={skillsRef} className="relative overflow-hidden">
-		  <h3 className="text-2xl md:text-3xl font-semibold mb-10 text-center">
+		  <h3 className="text-2xl md:text-3xl font-semibold mb-10 text-center  text-gray-600">
 			 Skills
 		  </h3>
 
 		  <div
 			 ref={skillsTrackRef}
-			 className="flex gap-20 items-center"
+			 className="flex gap-20 items-center  text-gray-400"
 		  >
 			 {[
 				<Skill icon={<FaHtml5 />} name="HTML5" key="html" />,
