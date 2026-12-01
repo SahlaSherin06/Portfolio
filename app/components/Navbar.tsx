@@ -58,15 +58,24 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      ref={navRef}
-      className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 md:px-12 pointer-events-none"
-    >
-      <div className="mx-auto max-w-5xl pointer-events-auto">
-        <nav
-          aria-label="Primary navigation"
-          className="glass-panel flex h-14 items-center justify-between rounded-2xl px-4 sm:px-6 shadow-[0_8px_32px_rgba(0,0,0,0.22)]"
-        >
+    <>
+      {mobileOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+        />
+      )}
+
+      <header
+        ref={navRef}
+        className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 md:px-12 pointer-events-none"
+      >
+        <div className="mx-auto max-w-5xl pointer-events-auto">
+          <nav
+            aria-label="Primary navigation"
+            className="glass-panel flex h-14 items-center justify-between rounded-2xl px-4 sm:px-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+          >
           {/* Brand Logo */}
           <a
             href="#home"
@@ -146,27 +155,34 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="glass-panel mt-2 rounded-2xl p-4 md:hidden shadow-xl">
-            <ul className="flex flex-col gap-1">
-              {portfolioData.navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                      activeHref === link.href
-                        ? "bg-[var(--accent-glow)] text-[var(--accent-primary)]"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+          <div className="mt-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 md:hidden shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+            <ul className="flex flex-col gap-1.5">
+              {portfolioData.navLinks.map((link) => {
+                const isActive = activeHref === link.href;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        isActive
+                          ? "border border-[var(--accent-primary)]/30 bg-[var(--accent-glow)] text-[var(--accent-primary)]"
+                          : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent-primary)]"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)]" />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         )}
       </div>
     </header>
+    </>
   );
 }

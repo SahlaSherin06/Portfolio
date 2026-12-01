@@ -15,7 +15,7 @@
   --accent-secondary: #b45309;
   --accent-foreground: #ffffff;
   --accent-glow: rgba(217, 119, 6, 0.16);
-  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg: rgba(255, 255, 255, 0.92);
 }
 
 .dark {
@@ -30,7 +30,7 @@
   --accent-secondary: #fbbf24;
   --accent-foreground: #0a0a0b;
   --accent-glow: rgba(245, 158, 11, 0.22);
-  --glass-bg: rgba(20, 20, 23, 0.78);
+  --glass-bg: rgba(20, 20, 23, 0.92);
 }
 
 @theme inline {
